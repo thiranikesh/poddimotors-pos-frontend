@@ -17,6 +17,9 @@ function numberRule(schema, { max = 9_999_999_999.99, decimals = 2, above, maxMe
     .refine((v) => v === '' || above === undefined || Number(v) > above, `Enter a number above ${above}.`)
 }
 
+/** Pieces and sets are counted in whole numbers. */
+export const isWhole = (unit) => unit === 'PIECE' || unit === 'SET'
+
 const clean = (value) => (typeof value === 'string' ? value.replaceAll(',', '').trim() : value)
 
 export const requiredNumber = (message, options = {}) =>

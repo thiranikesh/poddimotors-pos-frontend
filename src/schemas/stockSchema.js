@@ -1,7 +1,5 @@
 import { z } from 'zod'
-import { optionalText, requiredNumber, requiredText } from './common'
-
-const isWhole = (unit) => unit === 'PIECE' || unit === 'SET'
+import { isWhole, optionalText, requiredNumber, requiredText } from './common'
 
 const quantity = (unit) => requiredNumber('Enter the quantity.', { above: 0, max: 9_999_999, decimals: isWhole(unit) ? 0 : 2 })
 
