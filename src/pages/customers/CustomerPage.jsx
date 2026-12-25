@@ -1,6 +1,6 @@
-import { Pencil, Plus, Receipt } from 'lucide-react'
+import { ClipboardList, Pencil, Plus, Receipt } from 'lucide-react'
 import { useState } from 'react'
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { getCustomer, getCustomerHistory } from '@/api/customerApi'
 import { ActiveBadge } from '@/components/common/ActiveBadge'
@@ -9,6 +9,7 @@ import { DataTable } from '@/components/common/DataTable'
 import { Details } from '@/components/common/Details'
 import { ErrorState } from '@/components/common/ErrorState'
 import { invoiceColumns } from '@/components/common/invoiceColumns'
+import { jobColumns } from '@/components/common/jobColumns'
 import { PageHeader } from '@/components/common/PageHeader'
 import { PageLoader } from '@/components/common/PageLoader'
 import { Panel } from '@/components/common/Panel'
@@ -59,6 +60,13 @@ export function CustomerPage() {
         <Button variant="outline" onClick={() => setDialog({ type: 'customer' })}>
           <Pencil /> Edit
         </Button>
+        {customer.active && (
+          <Button asChild>
+            <Link to={`/jobs/new?customer=${customer.id}`}>
+              <Plus /> New job
+            </Link>
+          </Button>
+        )}
       </PageHeader>
       <div className="grid gap-5">
         <Panel padded>
@@ -83,6 +91,9 @@ export function CustomerPage() {
           }
         >
           <DataTable source={source} rows={customer.vehicles} columns={vehicleColumns} empty={{ title: 'No three-wheelers yet' }} />
+        </Panel>
+        <Panel title="Repair jobs">
+          <DataTable source={history} rows={history.data?.jobs} columns={jobColumns({ withCustomer: false })} empty={{ icon: ClipboardList, title: 'No repair jobs yet' }} />
         </Panel>
         <Panel title="Bills">
           <DataTable source={history} rows={history.data?.invoices} columns={invoiceColumns({ withCustomer: false })} empty={{ icon: Receipt, title: 'No bills yet' }} />
