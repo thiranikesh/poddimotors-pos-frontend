@@ -18,6 +18,7 @@ import { PartsPage } from '@/pages/parts/PartsPage'
 import { NewPurchasePage } from '@/pages/purchases/NewPurchasePage'
 import { PurchasePage } from '@/pages/purchases/PurchasePage'
 import { PurchasesPage } from '@/pages/purchases/PurchasesPage'
+import { ReportsPage } from '@/pages/reports/ReportsPage'
 import { NewSalePage } from '@/pages/sales/NewSalePage'
 import { ServicesPage } from '@/pages/services/ServicesPage'
 import { SettingsPage } from '@/pages/settings/SettingsPage'
@@ -49,6 +50,7 @@ export function AppRoutes() {
             <Route path="/purchases" element={<PurchasesPage />} />
             <Route path="/purchases/new" element={<NewPurchasePage />} />
             <Route path="/purchases/:id" element={<PurchasePage />} />
+            <Route path="/reports" element={<ReportsPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/suppliers" element={<SuppliersPage />} />
             <Route path="/users" element={<UsersPage />} />
