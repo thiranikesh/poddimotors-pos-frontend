@@ -15,7 +15,10 @@ export function useSaveForm({ schema, values, onSave }) {
       const error = toApiError(cause)
       const known = error.fieldErrors.filter(({ field }) => field in values)
       known.forEach(({ field, message }) => form.setError(field, { message }))
-      if (known.length === 0) form.setError('root', { message: error.message })
+      if (known.length === 0) {
+        const details = [...new Set(error.fieldErrors.map(({ message }) => message))].join(' ')
+        form.setError('root', { message: details || error.message })
+      }
     }
   })
   return { form, submit, saving: form.formState.isSubmitting, formError: form.formState.errors.root?.message }
