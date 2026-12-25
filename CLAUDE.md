@@ -12,7 +12,7 @@ This repository is the React frontend. Related folders sit beside it:
 - `../docs/spec.md`: what the system does; the authority on business rules
 - `../docs/architecture.md`: how it is built; the authority on structure, security and naming
 
-Read the relevant section of both documents before implementing a feature. Spec section 14 lists assumptions the owner has not confirmed. Mechanic pay, partial returns and VAT would change the database tables.
+Read the relevant section of both documents before implementing a feature. Spec section 14 lists assumptions the owner has not confirmed. Partial returns would change the database tables. Confirmed: workers are paid monthly, not per job, and there is no VAT.
 
 **Current state:** all phases in spec section 12 are built. See `README.md` in each repository for setup and installation.
 
