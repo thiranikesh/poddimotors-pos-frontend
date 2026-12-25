@@ -9,6 +9,9 @@ import { DashboardPage } from '@/pages/dashboard/DashboardPage'
 import { NotFoundPage } from '@/pages/errors/NotFoundPage'
 import { InvoicePage } from '@/pages/invoices/InvoicePage'
 import { InvoicesPage } from '@/pages/invoices/InvoicesPage'
+import { JobPage } from '@/pages/jobs/JobPage'
+import { JobsPage } from '@/pages/jobs/JobsPage'
+import { NewJobPage } from '@/pages/jobs/NewJobPage'
 import { LowStockPage } from '@/pages/low-stock/LowStockPage'
 import { PartPage } from '@/pages/parts/PartPage'
 import { PartsPage } from '@/pages/parts/PartsPage'
@@ -31,6 +34,9 @@ export function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="/sales/new" element={<NewSalePage />} />
+          <Route path="/jobs" element={<JobsPage />} />
+          <Route path="/jobs/new" element={<NewJobPage />} />
+          <Route path="/jobs/:id" element={<JobPage />} />
           <Route path="/invoices" element={<InvoicesPage />} />
           <Route path="/invoices/:id" element={<InvoicePage />} />
           <Route path="/customers" element={<CustomersPage />} />
