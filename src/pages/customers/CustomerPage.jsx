@@ -1,24 +1,26 @@
-import { Pencil, Plus } from 'lucide-react'
+import { Pencil, Plus, Receipt } from 'lucide-react'
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import { toast } from 'sonner'
-import { getCustomer } from '@/api/customerApi'
+import { getCustomer, getCustomerHistory } from '@/api/customerApi'
 import { ActiveBadge } from '@/components/common/ActiveBadge'
 import { CustomerDialog } from '@/components/common/CustomerDialog'
 import { DataTable } from '@/components/common/DataTable'
 import { Details } from '@/components/common/Details'
 import { ErrorState } from '@/components/common/ErrorState'
+import { invoiceColumns } from '@/components/common/invoiceColumns'
 import { PageHeader } from '@/components/common/PageHeader'
 import { PageLoader } from '@/components/common/PageLoader'
 import { Panel } from '@/components/common/Panel'
 import { VehicleDialog } from '@/components/common/VehicleDialog'
 import { Button } from '@/components/ui/button'
 import { useLoad } from '@/hooks/useLoad'
-import { phone } from '@/lib/format'
+import { money, phone } from '@/lib/format'
 
 export function CustomerPage() {
   const { id } = useParams()
   const source = useLoad(`customer:${id}`, () => getCustomer(id))
+  const history = useLoad(`customer-history:${id}`, () => getCustomerHistory(id))
   const [dialog, setDialog] = useState(null)
   const customer = source.data
   if (source.error && !customer) return <ErrorState error={source.error} onRetry={source.reload} />
@@ -64,6 +66,7 @@ export function CustomerPage() {
             className="grid-cols-2 lg:grid-cols-4"
             items={[
               ['Phone', phone(customer.phone)],
+              ['Total spent', money(history.data?.totalSpent)],
               ['Address', customer.address],
               ['Notes', customer.notes],
             ]}
@@ -80,6 +83,9 @@ export function CustomerPage() {
           }
         >
           <DataTable source={source} rows={customer.vehicles} columns={vehicleColumns} empty={{ title: 'No three-wheelers yet' }} />
+        </Panel>
+        <Panel title="Bills">
+          <DataTable source={history} rows={history.data?.invoices} columns={invoiceColumns({ withCustomer: false })} empty={{ icon: Receipt, title: 'No bills yet' }} />
         </Panel>
       </div>
       {dialog?.type === 'customer' && <CustomerDialog customer={customer} onSaved={saved('Customer saved.')} onClose={close} />}
