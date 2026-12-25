@@ -83,8 +83,9 @@
     --border: #dededa;
     --input: #b9b9b4;
     --ring: #a16207;
-    --chart-1: #ca8a04;
-    --chart-2: #3f3f46;
+    /* Chart colours 1 and 2 were checked for colour-blind users on white. */
+    --chart-1: #d97706;
+    --chart-2: #1e6fb8;
     --chart-3: #f59e0b;
     --chart-4: #15803d;
     --chart-5: #a1a1aa;
