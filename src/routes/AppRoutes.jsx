@@ -7,8 +7,12 @@ import { CustomerPage } from '@/pages/customers/CustomerPage'
 import { CustomersPage } from '@/pages/customers/CustomersPage'
 import { DashboardPage } from '@/pages/dashboard/DashboardPage'
 import { NotFoundPage } from '@/pages/errors/NotFoundPage'
+import { LowStockPage } from '@/pages/low-stock/LowStockPage'
 import { PartPage } from '@/pages/parts/PartPage'
 import { PartsPage } from '@/pages/parts/PartsPage'
+import { NewPurchasePage } from '@/pages/purchases/NewPurchasePage'
+import { PurchasePage } from '@/pages/purchases/PurchasePage'
+import { PurchasesPage } from '@/pages/purchases/PurchasesPage'
 import { ServicesPage } from '@/pages/services/ServicesPage'
 import { SettingsPage } from '@/pages/settings/SettingsPage'
 import { SuppliersPage } from '@/pages/suppliers/SuppliersPage'
@@ -27,8 +31,12 @@ export function AppRoutes() {
           <Route path="/customers/:id" element={<CustomerPage />} />
           <Route path="/parts" element={<PartsPage />} />
           <Route path="/parts/:id" element={<PartPage />} />
+          <Route path="/low-stock" element={<LowStockPage />} />
           <Route path="/change-password" element={<ChangePasswordPage />} />
           <Route element={<RequireAdmin />}>
+            <Route path="/purchases" element={<PurchasesPage />} />
+            <Route path="/purchases/new" element={<NewPurchasePage />} />
+            <Route path="/purchases/:id" element={<PurchasePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/suppliers" element={<SuppliersPage />} />
             <Route path="/users" element={<UsersPage />} />
