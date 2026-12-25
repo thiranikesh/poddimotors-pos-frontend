@@ -12,6 +12,7 @@ import { ReasonDialog } from '@/components/common/ReasonDialog'
 import { StatusBadge } from '@/components/common/StatusBadge'
 import { Button } from '@/components/ui/button'
 import { useLoad } from '@/hooks/useLoad'
+import { useStockChanged } from '@/hooks/useStockChanged'
 import { dateTime, money, quantityWithUnit } from '@/lib/format'
 
 const COLUMNS = [
@@ -32,6 +33,7 @@ const COLUMNS = [
 export function PurchasePage() {
   const { id } = useParams()
   const source = useLoad(`purchase:${id}`, () => getPurchase(id))
+  const stockChanged = useStockChanged()
   const [voiding, setVoiding] = useState(false)
   const purchase = source.data
   if (source.error && !purchase) return <ErrorState error={source.error} onRetry={source.reload} />
@@ -72,6 +74,7 @@ export function PurchasePage() {
           submitLabel="Void purchase"
           onConfirm={async (reason) => {
             source.setData(await voidPurchase(id, reason))
+            stockChanged()
             toast.success('Purchase voided.')
             setVoiding(false)
           }}

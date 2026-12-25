@@ -14,7 +14,7 @@ export function AppLayout() {
         <Sidebar badges={{ lowStock: lowStock.data }} />
         <main className="flex-1 overflow-y-auto">
           <div className="mx-auto max-w-7xl p-6">
-            <Outlet />
+            <Outlet context={{ onStockChanged: lowStock.reload }} />
           </div>
         </main>
       </div>

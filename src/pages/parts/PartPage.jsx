@@ -13,6 +13,7 @@ import { StockLevel } from '@/components/common/StockLevel'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/useAuth'
 import { useLoad } from '@/hooks/useLoad'
+import { useStockChanged } from '@/hooks/useStockChanged'
 import { money, quantityWithUnit } from '@/lib/format'
 import { PartDialog } from './components/PartDialog'
 import { AdjustStockDialog, OpeningStockDialog } from './components/StockDialog'
@@ -22,6 +23,7 @@ export function PartPage() {
   const { id } = useParams()
   const { isAdmin } = useAuth()
   const source = useLoad(`part:${id}`, () => getPart(id))
+  const stockChanged = useStockChanged()
   const [page, setPage] = useState(0)
   const history = useLoad(`movements:${id}:${page}`, () => getMovements(id, { page, size: 10 }))
   const [dialog, setDialog] = useState(null)
@@ -34,6 +36,7 @@ export function PartPage() {
     close()
     source.reload()
     history.reload()
+    stockChanged()
   }
   const isNew = history.data?.totalItems === 0
 
