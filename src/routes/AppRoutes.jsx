@@ -7,12 +7,15 @@ import { CustomerPage } from '@/pages/customers/CustomerPage'
 import { CustomersPage } from '@/pages/customers/CustomersPage'
 import { DashboardPage } from '@/pages/dashboard/DashboardPage'
 import { NotFoundPage } from '@/pages/errors/NotFoundPage'
+import { InvoicePage } from '@/pages/invoices/InvoicePage'
+import { InvoicesPage } from '@/pages/invoices/InvoicesPage'
 import { LowStockPage } from '@/pages/low-stock/LowStockPage'
 import { PartPage } from '@/pages/parts/PartPage'
 import { PartsPage } from '@/pages/parts/PartsPage'
 import { NewPurchasePage } from '@/pages/purchases/NewPurchasePage'
 import { PurchasePage } from '@/pages/purchases/PurchasePage'
 import { PurchasesPage } from '@/pages/purchases/PurchasesPage'
+import { NewSalePage } from '@/pages/sales/NewSalePage'
 import { ServicesPage } from '@/pages/services/ServicesPage'
 import { SettingsPage } from '@/pages/settings/SettingsPage'
 import { SuppliersPage } from '@/pages/suppliers/SuppliersPage'
@@ -27,6 +30,9 @@ export function AppRoutes() {
       <Route element={<RequireLogin />}>
         <Route element={<AppLayout />}>
           <Route index element={<DashboardPage />} />
+          <Route path="/sales/new" element={<NewSalePage />} />
+          <Route path="/invoices" element={<InvoicesPage />} />
+          <Route path="/invoices/:id" element={<InvoicePage />} />
           <Route path="/customers" element={<CustomersPage />} />
           <Route path="/customers/:id" element={<CustomerPage />} />
           <Route path="/parts" element={<PartsPage />} />

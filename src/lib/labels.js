@@ -10,6 +10,10 @@ export const ROLES = { ADMIN: 'Admin', CASHIER: 'Cashier' }
 
 export const UNITS = { PIECE: 'Piece', SET: 'Set', LITRE: 'Litre', METRE: 'Metre' }
 
+export const INVOICE_TYPES = { REPAIR: 'Repair', SALE: 'Counter sale' }
+
+export const INVOICE_STATUS = { PAID: 'Paid', VOID: 'Void' }
+
 export const PRINT_FORMATS = { THERMAL_80MM: '80mm receipt', A4: 'A4 invoice' }
 
 export const MOVEMENTS = {

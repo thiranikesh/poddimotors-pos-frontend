@@ -8,9 +8,6 @@ export function money(amount) {
   return `${value < 0 ? '-' : ''}Rs. ${moneyFormat.format(Math.abs(value))}`
 }
 
-/** For narrow receipt columns that already have an Rs. heading. */
-export const amount = (value) => moneyFormat.format(Number(value))
-
 export const quantity = (value) => quantityFormat.format(Number(value))
 
 export const percent = (value) => (value === null || value === undefined ? '-' : `${quantityFormat.format(value)}%`)
