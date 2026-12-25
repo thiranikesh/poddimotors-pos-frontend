@@ -1,0 +1,34 @@
+/* Only the print area is printed. usePrint sets the paper size for each document. */
+.print-area {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  background: #fff;
+  color: #000;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    margin: 0;
+  }
+
+  body > *:not(.print-area) {
+    display: none !important;
+  }
+
+  .print-area {
+    position: static;
+    left: auto;
+  }
+
+  .print-area tr,
+  .print-area .keep-together {
+    break-inside: avoid;
+  }
+
+  .print-area thead {
+    display: table-header-group;
+  }
+}
