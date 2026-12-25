@@ -14,7 +14,7 @@ This repository is the React frontend. Related folders sit beside it:
 
 Read the relevant section of both documents before implementing a feature. Spec section 14 lists assumptions the owner has not confirmed. Mechanic pay, partial returns and VAT would change the database tables.
 
-**Current state (2026-12-25):** both projects are still unmodified starter templates. The documents describe the target, so check that a library, folder or class exists before relying on it.
+**Current state:** all phases in spec section 12 are built. See `README.md` in each repository for setup and installation.
 
 ## Shared rules (keep identical in both repositories)
 
@@ -51,7 +51,7 @@ Frontend, from this folder:
 - `npm run dev`: development server on `http://localhost:5173`
 - `npm run build`: production build into `dist/`
 - `npm run lint`: ESLint; for one file, `npx eslint src/App.jsx`
-- No test runner is installed yet.
+- `npm test`: all Vitest tests; for one file, `npx vitest run src/lib/bill.test.js`
 
 Backend, from `../podii-motors` (Java 17; use `./mvnw` in Git Bash):
 
@@ -60,7 +60,7 @@ Backend, from `../podii-motors` (Java 17; use `./mvnw` in Git Bash):
 - `.\mvnw.cmd test`: all tests
 - `.\mvnw.cmd test "-Dtest=PodiiMotorsApplicationTests#contextLoads"`: one test
 
-The backend does not start, and `contextLoads` fails, until a MySQL datasource is configured in `application.properties`.
+The backend and its tests need MySQL and a filled-in `config/application.properties` (see its README).
 
 ## Target architecture
 
