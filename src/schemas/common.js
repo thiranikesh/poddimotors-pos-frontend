@@ -29,3 +29,6 @@ export const reasonSchema = z.object({ reason: requiredText(255, 'Enter the reas
 
 /** Shows a saved value in a form field. */
 export const toField = (value) => (value === null || value === undefined ? '' : String(value))
+
+/** The Active or Not active choice, which only an Admin sees. */
+export const activeField = z.enum(['true', 'false']).transform((value) => value === 'true')
