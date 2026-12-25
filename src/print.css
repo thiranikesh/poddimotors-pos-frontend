@@ -14,7 +14,7 @@
     margin: 0;
   }
 
-  body > *:not(.print-area) {
+  body.printing > *:not(.print-area) {
     display: none !important;
   }
 

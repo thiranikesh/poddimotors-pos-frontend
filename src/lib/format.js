@@ -25,6 +25,9 @@ export const dateTime = (value) => (value ? value.slice(0, 16).replace('T', ' ')
 
 export const phone = (value) => (/^0\d{9}$/.test(value ?? '') ? `${value.slice(0, 3)} ${value.slice(3, 6)} ${value.slice(6)}` : (value ?? ''))
 
+/** The time now in the shop, in the same form as the server sends it. */
+export const now = () => new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Colombo' })
+
 /** Today in the shop, as YYYY-MM-DD. */
 export const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(new Date())
 
